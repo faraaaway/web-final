@@ -10,5 +10,6 @@ const CONFIG = {
     { id: "yeirmkim", name: "장소 명소 탐방" },
     { id: "lehai26", name: "영화 plus one 페이지" },
     { id: "hywoo325", name: "대전 탐방" },
+    { id: "quangkhai030215", name: "영화" },
   ],
 };

@@ -47,6 +47,8 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 |yeirmkim ||https://github.com/YeirmKim/web-final/pull/1
   Lehai26 | https://github.com/Lehai26/web-final/pull/1
   hywoo325|  https://github.com/hywoo325/web-final/pull/4
+ quangkhai030215   |    https://github.com/quangkhai030215/web-final/pull/3
+
 
 내가 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
@@ -55,6 +57,8 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 |bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1|
 | Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3|
 | hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4|
+quangkhai030215 | 영화 | https://github.com/faraaaway/web-final/pull/6
+
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :
 - 고친 것 1개 :
