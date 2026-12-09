@@ -1,4 +1,4 @@
-/* 페이지: 상세(detail.html)   만든 사람: 이름(GitHub 아이디)
+/* 페이지: 상세(detail.html)   장성민(faraaaway)
    맡은 기능: 필수 4 상세(두 번째 호출, 목록에 없던 정보 2개)
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
@@ -45,7 +45,7 @@ async function loadDetail() {
           <p class="meta">장르 ${escapeHTML(genres)}</p>
           <p class="meta">상영시간 ${runtime}</p>
           <p>${escapeHTML(movie.overview)}</p>
-          <a href=${escapeHTML(`pages/faraaaway/index.html?q=` + encodeURIComponent(data.original_title))}>OST 듣기</a>
+          <a href="${escapeHTML(`pages/faraaaway/index.html?q=` + encodeURIComponent(data.original_title))}">OST 듣기</a>
           </div>`;
   } catch (err) {
     setState(

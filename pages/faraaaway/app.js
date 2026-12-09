@@ -10,6 +10,7 @@ function unescapeHTML(s) {
     .replaceAll("&quot;", '"')
     .replaceAll("&#39;", "'");
 }
+
 // app.js : 키가 필요한 API를 불러와 결과 칸에 넣기(4단계). 주석을 따라 여러분이 채웁니다
 async function loadVideos(title) {
   const resultVideo = document.getElementById("result-video");
@@ -51,13 +52,13 @@ async function loadVideos(title) {
       items
         .map(
           (item) =>
-            `<a class="video" href=${escapeHTML("https://www.youtube.com/watch?v=" + item.id.videoId)} target="_blank">
-                <img src=${escapeHTML(item.snippet.thumbnails.medium.url)} alt=${escapeHTML(item.snippet.title.replaceAll(" ", "_"))}>
+            `<a class="video" href="${escapeHTML("https://www.youtube.com/watch?v=" + item.id.videoId)}" target="_blank">
+                <img src="${escapeHTML(item.snippet.thumbnails.medium.url)}" alt="${escapeHTML(unescapeHTML(item.snippet.title))}">
                 <div class="video-info">    
                   <h3>${escapeHTML(unescapeHTML(item.snippet.title))}</h3>
                   <p>	${escapeHTML(unescapeHTML(item.snippet.channelTitle))}</p>
                 </div>
-\            </a>`,
+            </a>`,
         )
         .join(" ") +
       "</div>";
@@ -79,14 +80,21 @@ async function loadSongs(title) {
     // 4. 화면에 넣기: setState(result, "done", "") 뒤 값을 result에 넣습니다(HTML로 넣을 때는 escapeHTML).
     //    0건이면 setState(result, "empty", "찾은 결과가 없습니다.")
 
-    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(title + " soundtrack")}&media=music&entity=song&limit=10`;
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(title + " soundtrack")}&media=music&entity=song&limit=50`;
     const data = await fetchJSON(url);
-    const items = data.results;
+    const items = data.results.filter((track) =>
+      track.collectionName
+        ? track.collectionName.toLowerCase().includes("soundtrack")
+        : false,
+    );
+
     if (data.results.length <= 0) {
       setState(resultItunes, "empty", "검색된 ost 가 0건입니다");
       resultItunes.innerHTML = "";
       return;
     }
+
+    console.log("loadsong data", items);
 
     setState(resultItunes, "done", "");
 
@@ -97,16 +105,16 @@ async function loadSongs(title) {
           (track) =>
             `
             <li class="track">
-              <img class="ost-img" src=${escapeHTML(track.artworkUrl100)}>
+              <img class="ost-img" src="${escapeHTML(track.artworkUrl100)}">
               <div class="track-info">
                 <strong>${escapeHTML(track.trackName)}</strong>
                 <p>${escapeHTML(track.artistName)}</p>
               </div>
               <span>${
                 track.previewUrl
-                  ? ` <div>
-                        <audio controls src=${escapeHTML(track.previewUrl)}></audio>
-                      </div>`
+                  ? ` <p>
+                        <audio controls src="${escapeHTML(track.previewUrl)}"></audio>
+                      </p>`
                   : `<p>미리듣기 없음</p>`
               }</span>
             </li>
@@ -129,9 +137,46 @@ async function loadEmpty() {
   setState(resultVideo, "empty", "검색어를 입력해주세요");
 }
 
+async function findMovie(keyword) {
+  const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
+  movies = data.results;
+  console.log("영화 데이터", movies);
+  if (movies.length > 0)
+    return {
+      title: movies[0].original_title,
+      poster_path: movies[0].poster_path,
+    };
+  else return null;
+}
+
+async function createMovieResult(original_title, poster_path, resultElement) {
+  resultElement.innerHTML = `
+  <img src="${posterUrl(poster_path, "w342")}" "${escapeHTML(original_title)} 포스터">
+  <div class="video-info">    
+      <h3>원제: ${escapeHTML(original_title)}</h3>
+  </div>
+  `;
+}
+
 async function searchVedioAndSongs(title) {
-  loadVideos(title);
-  loadSongs(title);
+  const searchedMovie = await findMovie(title);
+  const resultElement = document.getElementById("result-movie");
+
+  //tmdb에서 원제를 찾으면 원제로, 못찾으면 입력창의 값으로 검색
+  //console.log("searchedMovie", searchedMovie);
+  if (searchedMovie) {
+    await createMovieResult(
+      searchedMovie.title,
+      searchedMovie.poster_path,
+      resultElement,
+    );
+    loadVideos(searchedMovie.title);
+    loadSongs(searchedMovie.title);
+  } else {
+    resultElement.innerHTML = "";
+    loadVideos(title);
+    loadSongs(title);
+  }
 }
 // 검색창 Enter : 검색어로 다시 부르기(비우면 암것도 안뜸)
 document.getElementById("q").addEventListener("keydown", (e) => {
