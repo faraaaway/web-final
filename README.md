@@ -20,12 +20,12 @@
 
 ## 사용 API
 
-| API               | 제공기관         | 대표 요청 주소(키 자리는 KEY)                                                    | 키 이름                                                                                                               | 쓰는 페이지                    |
-| ----------------- | ---------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------- |
-| TMDB              |                  |                                                                                  | TMDB_KEY                                                                                                              | 보드, 상세, 박스오피스(포스터) |
-| KOBIS             | 영화진흥위원회   |                                                                                  | KOBIS_KEY                                                                                                             | 박스오피스                     |
-|                   | YouTube Data API | Google                                                                           | https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=5&q=interstellar%20soundtrack&key=KEY | YOUTUBE_KEY                    | Google Cloud Console, 승인 즉시 |
-| iTunes Search API | Apple            | https://itunes.apple.com/search?term=soundtrack&media=music&entity=song&limit=10 | (키 없음)                                                                                                             | (API 키 없어도 됨)             |
+| API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
+|---|---|---|---|---|
+| TMDB | TMDB | https://api.themoviedb.org/3/search/movie?api_key=KEY&language=ko-KR&query=movie | TMDB_KEY | 보드, 상세, 박스오피스(포스터), 플러스원(원제 찾기) |
+| KOBIS | 영화진흥위원회 | https://www.kobis.or.kr/kobisopenapi/webservice/rest/boxoffice/searchDailyBoxOfficeList.json?key=KEY&targetDt=20261211 | KOBIS_KEY | 박스오피스 |
+| YouTube Data API | Google | https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=5&q=interstellar%20soundtrack&key=KEY | YOUTUBE_KEY | 플러스원 |
+| iTunes Search API | Apple | https://itunes.apple.com/search?term=soundtrack&media=music&entity=song&limit=10 | (키 없음) | 플러스원 |
 
 ## 기능 확인표
 
@@ -49,22 +49,24 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 내거 보낸 PR(아웃바운드: 내 플러스원을 받아 간 사람)
 
 | 받아 간 사람 아이디 | PR 링크 |
-|bowmouse|https://github.com/bowmouse/web-final/pull/4|
-|yeirmkim ||https://github.com/YeirmKim/web-final/pull/1
-Lehai26 | https://github.com/Lehai26/web-final/pull/1
-hywoo325| https://github.com/hywoo325/web-final/pull/4
-quangkhai030215 | https://github.com/quangkhai030215/web-final/pull/3
+
+- |bowmouse|https://github.com/bowmouse/web-final/pull/4|
+- |yeirmkim||https://github.com/YeirmKim/web-final/pull/1|
+- |Lehai26| https://github.com/Lehai26/web-final/pull/1|
+- |hywoo325| https://github.com/hywoo325/web-final/pull/4|
+- |quangkhai030215 | https://github.com/quangkhai030215/web-final/pull/3|
 
 내가 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
-|yeirmkim |장소 명소 탐방||https://github.com/faraaaway/web-final/pull/2|
-|bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1|
-| Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3|
-| hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4|
-chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5
 
-quangkhai030215 | 영화 | https://github.com/faraaaway/web-final/pull/6
+- |yeirmkim |장소 명소 탐방||https://github.com/faraaaway/web-final/pull/2|
+- |bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1|
+- |Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3|
+- |hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4|
+- |chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5
+
+(완성이 안되어 제외)quangkhai030215 | 영화 | https://github.com/faraaaway/web-final/pull/6
 
 ## 첫 사용자 의견과 고친 것
 

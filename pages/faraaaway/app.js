@@ -2,6 +2,10 @@
    맡은 기능: 플러스원 페이지(YouTube Data API(YOUTUBE_KEY), iTunes Search(키 없음))
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
+const resultVideo = document.getElementById("result-video");
+const resultItunes = document.getElementById("result-itunes");
+const resultOrigTitle = document.getElementById("result-movie");
+
 function unescapeHTML(s) {
   return String(s)
     .replaceAll("&amp;", "&")
@@ -13,8 +17,6 @@ function unescapeHTML(s) {
 
 // app.js : 키가 필요한 API를 불러와 결과 칸에 넣기(4단계). 주석을 따라 여러분이 채웁니다
 async function loadVideos(title) {
-  const resultVideo = document.getElementById("result-video");
-
   const key = getKey("YOUTUBE_KEY"); // 내 폴더 keys.js의 키(내 API의 키 이름으로 바꿈. 대문자와 밑줄, _KEY로 끝냄)
   if (key === "") {
     setState(
@@ -67,8 +69,15 @@ async function loadVideos(title) {
   }
 }
 async function loadSongs(title) {
-  const resultItunes = document.getElementById("result-itunes");
-
+  const key = getKey("TMDB_KEY"); // 내 폴더 keys.js의 키(내 API의 키 이름으로 바꿈. 대문자와 밑줄, _KEY로 끝냄)
+  if (key === "") {
+    setState(
+      resultItunes,
+      "error",
+      "이 폴더의 keys.js에 TMDB_KEY키가 없습니다",
+    );
+    return;
+  }
   setState(resultItunes, "loading", "불러오는 중입니다.");
   try {
     // 1. 주소 조립: 키는 위의 key를 넣고(공공데이터포털은 Encoding 키 그대로), 입력값은 encodeURIComponent로 감쌉니다.
@@ -134,6 +143,7 @@ async function loadEmpty() {
 
   resultVideo.innerHTML = "";
   resultItunes.innerHTML = "";
+  resultOrigTitle.innerHTML = "";
   setState(resultVideo, "empty", "검색어를 입력해주세요");
 }
 
@@ -141,39 +151,54 @@ async function findMovie(keyword) {
   const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
   movies = data.results;
   console.log("영화 데이터", movies);
-  if (movies.length > 0)
-    return {
-      title: movies[0].original_title,
-      poster_path: movies[0].poster_path,
-    };
+  if (movies.length > 0) return movies[0];
   else return null;
 }
 
-async function createMovieResult(original_title, poster_path, resultElement) {
-  resultElement.innerHTML = `
-  <img src="${posterUrl(poster_path, "w342")}" "${escapeHTML(original_title)} 포스터">
-  <div class="video-info">    
-      <h3>원제: ${escapeHTML(original_title)}</h3>
+async function createMovieResult({
+  original_title,
+  poster_path,
+  release_date,
+  title,
+}) {
+  resultOrigTitle.innerHTML = `
+  <div class="movie-info">   
+    <img class="movie-img" src="${poster_path ? posterUrl(poster_path, "w342") : ""}" alt="${escapeHTML(original_title)} 포스터">
+    <div>   
+        <h3>제목: ${escapeHTML(title)}</h3> 
+        <h3>원제: ${escapeHTML(original_title)}</h3>
+        <h3>개봉일: ${escapeHTML(release_date)}</h3>
+    </div>
   </div>
   `;
 }
 
 async function searchVedioAndSongs(title) {
   const searchedMovie = await findMovie(title);
-  const resultElement = document.getElementById("result-movie");
+  //adult
+  // backdrop_path
+  // genre_ids
+  // id
+  // original_language
+  // original_title
+  // overview
+  // popularity
+  // poster_path
+  // release_date
+  // softcore
+  // title
+  // video
+  // vote_average
+  // vote_count
 
   //tmdb에서 원제를 찾으면 원제로, 못찾으면 입력창의 값으로 검색
   //console.log("searchedMovie", searchedMovie);
   if (searchedMovie) {
-    await createMovieResult(
-      searchedMovie.title,
-      searchedMovie.poster_path,
-      resultElement,
-    );
-    loadVideos(searchedMovie.title);
-    loadSongs(searchedMovie.title);
+    await createMovieResult(searchedMovie);
+    loadVideos(searchedMovie.original_title);
+    loadSongs(searchedMovie.original_title);
   } else {
-    resultElement.innerHTML = "";
+    resultOrigTitle.innerHTML = "";
     loadVideos(title);
     loadSongs(title);
   }

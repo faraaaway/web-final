@@ -20,6 +20,21 @@
   text-decoration: none;
   color: black;
 }
+.movie-info {
+  display: flex;
+  gap: 32px;
+  margin-top: 3%;
+  align-items: center;
+  color: black;
+  background-color: aliceblue;
+  border-radius: 24px;
+  border: 1px dashed var(--line);
+}
+.movie-img {
+  max-height: 300px;
+  padding: 2%;
+  padding-left: 5%;
+}
 .track {
   display: flex;
   align-items: flex-start;

@@ -30,7 +30,7 @@ function renderBoxOffice(movies) {
   let html = "";
   for (const m of movies) {
     html += `
-      <li class="bo-item">
+      <li class="bo-item" >
         <span class="bo-rank">${escapeHTML(m.rank)}</span>
         <div class="bo-poster"><div class="poster-fallback">${escapeHTML(m.movieNm[0])}</div></div>
         <div class="bo-info">
@@ -86,7 +86,7 @@ async function findPoster(m) {
     for (const r of data.results) {
       const date = r.release_date || ""; // 개봉일 없으면 빈 글자  (toMovie와 같음)
       if (date.slice(0, 4) === m.openDt.slice(0, 4)) {
-        return r.poster_path || null; // 그 영화의 포스터 경로(없으면 null)
+        return { path: r.poster_path, id: r.id }; // 그 영화의 포스터 경로
       }
     }
 
@@ -101,12 +101,30 @@ async function matchPosters(movies) {
   const boxes = document.querySelectorAll(".bo-poster"); // 표지 칸(movies와 같은 순서)
   let i = 0;
   for (const m of movies) {
-    const path = await findPoster(m); // 한 편씩 기다림(요청 10번)
-    if (path !== null) {
-      // 4. 넣기: 못 찾으면 대체 표지 그대로
-      boxes[i].innerHTML =
-        `<img class="poster" src="${posterUrl(path, "w342")}" alt="${escapeHTML(m.movieNm)} 포스터">`;
+    const data = await findPoster(m); // 한 편씩 기다림(요청 10번)
+    if (data) {
+      // id 먼저 지정
+      boxes[i].setAttribute("data-id", data.id);
+      if (data.path)
+        boxes[i].innerHTML =
+          `<img class="poster" src="${posterUrl(data.path, "w342")}" alt="${escapeHTML(m.movieNm)} 포스터">`;
     }
     i++;
   }
 }
+
+// 아이템 클릭시 상세 페이지 이동
+document.querySelector(".boxoffice").addEventListener("click", (e) => {
+  const item = e.target.closest(".bo-item"); //클릭한 요소 상위요소중 .bo-item이 있으면 해당 요소 반환
+  if (!item) {
+    return;
+  }
+  const id = item.querySelector(".bo-poster").getAttribute("data-id"); // .bo-poster 찾아 속성값 반환
+
+  if (!id) {
+    alert("해당 영화 정보가 없습니다");
+    return;
+  } // .bo-item이 없거나 data-id가 없으면 반환
+
+  location.href = "detail.html?id=" + Number(id); // URL 파리미테 id 붙여서 detail로 이동
+});
