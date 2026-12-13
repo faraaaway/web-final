@@ -41,9 +41,9 @@ async function loadDetail() {
           ${poster}
           <div class="info">
           <h1>${escapeHTML(movie.title)}</h1>
-          <p class="meta">개봉일 ${escapeHTML(movie.date)}, 평점 ${movie.rating}</p>
-          <p class="meta">장르 ${escapeHTML(genres)}</p>
-          <p class="meta">상영시간 ${runtime}</p>
+          <p class="meta">개봉일: ${escapeHTML(movie.date)}, 평점: ${movie.rating}</p>
+          <p class="meta">장르: ${escapeHTML(genres)}</p>
+          <p class="meta">상영시간: ${runtime}</p>
           <p>${escapeHTML(movie.overview)}</p>
           <a href="${escapeHTML(`pages/faraaaway/index.html?q=` + encodeURIComponent(data.original_title))}">OST 듣기</a>
           </div>`;

@@ -115,7 +115,7 @@ function getView() {
 function refresh() {
   renderCards(getView());
 }
-// =mmwm 이벤트 : 렌더 함수 밖, 맨 아래 한 곳에서 한 번씩 =
+//이벤트 : 렌더 함수 밖, 맨 아래 한 곳에서 한 번씩 =
 document.getElementById("sort").addEventListener("change", refresh);
 
 // 검색창 Enter(필수 2) : 검색어로 다시 부르기(비우면 상영 중 목록)

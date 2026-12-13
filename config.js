@@ -7,8 +7,8 @@ const CONFIG = {
     // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     // { id: "kim123", name: "원작 소설 찾기" },
     { id: "bowmouse", name: "무비 앤 북" },
-    { id: "yeirmkim", name: "장소 명소 탐방" },
-    { id: "lehai26", name: "영화 plus one 페이지" },
+    { id: "yeirmkim", name: "대전·국내 관광지" },
+    { id: "lehai26", name: "맛집 찾기" },
     { id: "hywoo325", name: "대전 탐방" },
     { id: "chob334-cpu", name: "자리요" },
     //{ id: "quangkhai030215", name: "영화" },

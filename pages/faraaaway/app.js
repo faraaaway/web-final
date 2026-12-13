@@ -116,7 +116,8 @@ async function loadSongs(title) {
             <li class="track">
               <img class="ost-img" src="${escapeHTML(track.artworkUrl100)}">
               <div class="track-info">
-                <strong>${escapeHTML(track.trackName)}</strong>
+                <h3>${escapeHTML(track.trackName)}</h3>
+                <strong>${escapeHTML(track.collectionName)}</strong>
                 <p>${escapeHTML(track.artistName)}</p>
               </div>
               <span>${
@@ -195,6 +196,7 @@ async function searchVedioAndSongs(title) {
   //console.log("searchedMovie", searchedMovie);
   if (searchedMovie) {
     await createMovieResult(searchedMovie);
+
     loadVideos(searchedMovie.original_title);
     loadSongs(searchedMovie.original_title);
   } else {

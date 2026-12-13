@@ -106,6 +106,7 @@ async function matchPosters(movies) {
       // id 먼저 지정
       boxes[i].setAttribute("data-id", data.id);
       if (data.path)
+        //포스터 경로 존재시 내부 html 교체
         boxes[i].innerHTML =
           `<img class="poster" src="${posterUrl(data.path, "w342")}" alt="${escapeHTML(m.movieNm)} 포스터">`;
     }
