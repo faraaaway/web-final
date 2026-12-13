@@ -6,7 +6,7 @@
 - 만든 사람 : 장성민(faraaaway)
 - 사이트 주소 : https://faraaaway.github.io/web-final/
 - 저장소 주소 : https://github.com/faraaaway/web-final
-- Velog 글 : https://velog.io/@fakeberry2021/...
+- Velog 글 : https://velog.io/@fakeberry2021/web-final
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
