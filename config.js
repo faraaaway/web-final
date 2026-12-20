@@ -11,7 +11,7 @@ const CONFIG = {
     { id: "lehai26", name: "맛집 찾기" },
     { id: "hywoo325", name: "대전 탐방" },
     { id: "chob334-cpu", name: "자리요" },
-    { id: "030-4aud", name: "허은서 플러스원 페이지" },
+    { id: "030-4aud", name: "그날의 영화표" },
     //{ id: "quangkhai030215", name: "영화" },
   ],
 };
