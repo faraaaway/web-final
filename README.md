@@ -50,22 +50,22 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 
 | 받아 간 사람 아이디 | PR 링크 |
 
-- |bowmouse|https://github.com/bowmouse/web-final/pull/4|
-- |yeirmkim||https://github.com/YeirmKim/web-final/pull/1|
-- |Lehai26| https://github.com/Lehai26/web-final/pull/1|
-- |hywoo325| https://github.com/hywoo325/web-final/pull/4|
-- |quangkhai030215 | https://github.com/quangkhai030215/web-final/pull/3|
+- |bowmouse|https://github.com/bowmouse/web-final/pull/4  |
+- |yeirmkim||https://github.com/YeirmKim/web-final/pull/1  |
+- |Lehai26| https://github.com/Lehai26/web-final/pull/1  |
+- |hywoo325| https://github.com/hywoo325/web-final/pull/4  |
+- |quangkhai030215 | https://github.com/quangkhai030215/web-final/pull/3  |
 
 내가 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 
-- |yeirmkim |장소 명소 탐방||https://github.com/faraaaway/web-final/pull/2|
-- |bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1|
-- |Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3|
-- |hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4|
-- |chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5|
-- |030-4aud | 그날의 영화표 | https://github.com/faraaaway/web-final/pull/7|
+- |yeirmkim |장소 명소 탐방||https://github.com/faraaaway/web-final/pull/2  |
+- |bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1  |
+- |Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3  |
+- |hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4  |
+- |chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5  |
+- |030-4aud | 그날의 영화표 | https://github.com/faraaaway/web-final/pull/7  |
 (완성이 안되어 제외)quangkhai030215 | 영화 | https://github.com/faraaaway/web-final/pull/6
 
 ## 첫 사용자 의견과 고친 것
