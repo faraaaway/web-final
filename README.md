@@ -64,8 +64,8 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 - |bowmouse |무비 앤 북|https://github.com/faraaaway/web-final/pull/1|
 - |Lehai26|영화 plus one 페이지| https://github.com/faraaaway/web-final/pull/3|
 - |hywoo325|대전 탐방|https://github.com/faraaaway/web-final/pull/4|
-- |chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5
-
+- |chob334-cpu | 자리요 | https://github.com/faraaaway/web-final/pull/5|
+- |030-4aud | 그날의 영화표 | https://github.com/faraaaway/web-final/pull/7|
 (완성이 안되어 제외)quangkhai030215 | 영화 | https://github.com/faraaaway/web-final/pull/6
 
 ## 첫 사용자 의견과 고친 것
@@ -76,3 +76,8 @@ Last.fm의 api가 12월부터 유료로 변경됨, img폴더에 관련 콘솔 �
 ## 생성형 AI 사용 내역 (없으면 "없음")
 
 - 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 :
+- 날짜: 12월 9일
+- 질문 요지: 내 플러스원 페이지 고도화 방법
+- 답변 요약: TMDB에서 원제를 찾아게 함으로써 한글로 검색도 가능하게 함, 앨범명에 필터링 적용해 정확도 상승
+- 채택 여부: 둘 다 채택
+- 관련 파일: app.js
